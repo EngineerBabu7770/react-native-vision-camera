@@ -1,5 +1,5 @@
 //
-//  AVCaptureMovieFileOutput+mirror.swift
+//  AVCaptureVideoDataOutput+mirror.swift
 //  Cuvent
 //
 //  Created by Marc Rousavy on 18.01.21.
@@ -8,12 +8,18 @@
 
 import AVFoundation
 
-extension AVCaptureMovieFileOutput {
+extension AVCaptureVideoDataOutput {
   func mirror() {
     connections.forEach { connection in
       if connection.isVideoMirroringSupported {
         connection.isVideoMirrored = true
       }
+    }
+  }
+
+  var isMirrored: Bool {
+    return connections.contains { connection in
+      connection.isVideoMirrored
     }
   }
 }
